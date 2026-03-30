@@ -1,0 +1,186 @@
+/* Custom Fonts */
+@font-face {
+    font-family: 'MainFont';
+    src: url('main.ttf');
+}
+@font-face {
+    font-family: 'SrityFont';
+    src: url('srity.ttf');
+}
+@font-face {
+    font-family: 'BirthdayFont';
+    src: url('main-srity.ttf');
+}
+/* নতুন ইমোজি ফন্ট যুক্ত করা হলো */
+@font-face {
+    font-family: 'AppleEmoji';
+    src: url('apple-emoji.ttf');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); 
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Apple Water Effect / Glassmorphism */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    transition: all 0.8s ease-in-out;
+}
+
+.glass-btn {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 50px;
+    padding: 15px 40px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.glass-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.main-text {
+    font-family: 'MainFont', sans-serif;
+    font-size: 24px;
+    color: #ff1493; 
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.sub-text {
+    font-family: 'SrityFont', sans-serif;
+    font-size: 16px;
+    color: #ff69b4;
+}
+
+/* Yellow & Green Gradient + Glow Text */
+.birthday-text {
+    font-family: 'BirthdayFont', sans-serif;
+    font-size: 50px;
+    background: linear-gradient(45deg, #FFD700, #32CD32);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0px 0px 15px rgba(255, 215, 0, 0.8)) drop-shadow(0px 0px 30px rgba(50, 205, 50, 0.6));
+    animation: pulseGlow 2s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% { filter: drop-shadow(0px 0px 10px rgba(255, 215, 0, 0.6)); }
+    100% { filter: drop-shadow(0px 0px 25px rgba(255, 215, 0, 1)) drop-shadow(0px 0px 40px rgba(50, 205, 50, 0.8)); }
+}
+
+/* Background Slider with Blur */
+#bg-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    overflow: hidden;
+    filter: blur(12px); 
+    opacity: 0.6; 
+}
+
+.slide-track {
+    display: flex;
+    width: calc(200vw);
+    animation: scroll 20s linear infinite;
+}
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100vw); } 
+}
+
+/* Floating Particles (Emojis) */
+#particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    bottom: -10%;
+    font-family: 'AppleEmoji', sans-serif; /* এখানে ইমোজি ফন্টটি সেট করা হয়েছে */
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+/* Utility Classes */
+.hidden {
+    display: none !important;
+}
+
+.fade-out {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .birthday-text { font-size: 35px; }
+    .main-text { font-size: 20px; }
+}
